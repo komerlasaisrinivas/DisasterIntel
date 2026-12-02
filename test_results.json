@@ -1,0 +1,84 @@
+{
+    "model": "BERT",
+    "dataset": "QCRI/HumAID-all",
+    "num_classes": 10,
+    "test_samples": 15160,
+    "test_accuracy": 0.7847625329815303,
+    "test_macro_f1": 0.7652860891389024,
+    "test_loss": 0.5988264068772521,
+    "classification_report": {
+        "caution_and_advice": {
+            "precision": 0.6926605504587156,
+            "recall": 0.705607476635514,
+            "f1-score": 0.6990740740740741,
+            "support": 1070.0
+        },
+        "displaced_people_and_evacuations": {
+            "precision": 0.8599766627771295,
+            "recall": 0.9329113924050633,
+            "f1-score": 0.8949605343047966,
+            "support": 790.0
+        },
+        "infrastructure_and_utility_damage": {
+            "precision": 0.7969661610268378,
+            "recall": 0.8447742733457019,
+            "f1-score": 0.8201741218853197,
+            "support": 1617.0
+        },
+        "injured_or_dead_people": {
+            "precision": 0.9058591178406846,
+            "recall": 0.9509329647546648,
+            "f1-score": 0.9278489548213081,
+            "support": 1447.0
+        },
+        "missing_or_found_people": {
+            "precision": 0.8382352941176471,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.8142857142857143,
+            "support": 72.0
+        },
+        "not_humanitarian": {
+            "precision": 0.6473829201101928,
+            "recall": 0.5662650602409639,
+            "f1-score": 0.6041131105398457,
+            "support": 1245.0
+        },
+        "other_relevant_information": {
+            "precision": 0.6220588235294118,
+            "recall": 0.527212297465725,
+            "f1-score": 0.5707218349449067,
+            "support": 2407.0
+        },
+        "requests_or_urgent_needs": {
+            "precision": 0.6175298804780877,
+            "recall": 0.5950095969289827,
+            "f1-score": 0.6060606060606061,
+            "support": 521.0
+        },
+        "rescue_volunteering_or_donation_effort": {
+            "precision": 0.8435596170583116,
+            "recall": 0.918938136999289,
+            "f1-score": 0.8796369824163358,
+            "support": 4219.0
+        },
+        "sympathy_and_support": {
+            "precision": 0.857566765578635,
+            "recall": 0.8154627539503386,
+            "f1-score": 0.835984958056118,
+            "support": 1772.0
+        },
+        "accuracy": 0.7847625329815303,
+        "macro avg": {
+            "precision": 0.7681795792975654,
+            "recall": 0.764878061939291,
+            "f1-score": 0.7652860891389024,
+            "support": 15160.0
+        },
+        "weighted avg": {
+            "precision": 0.7773060978979566,
+            "recall": 0.7847625329815303,
+            "f1-score": 0.7794614297549902,
+            "support": 15160.0
+        }
+    }
+}
