@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8f5">
+<meta name="description" content="DisasterIntel - Disaster and humanitarian message classification platform.">
+<title>DisasterIntel | Disaster Intelligence</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f5f6f2;--surface:#ffffff;--text:#202923;--muted:#758078;--accent:#16866b;--accent-dark:#106b55;--border:#e5e9e3;--soft:#edf5f0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{height:76px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 8%}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px;color:#202923}
+.brand span{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#20a477}
+main{max-width:1050px;margin:55px auto;padding:0 22px}
+.hero{text-align:center;margin-bottom:38px}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--accent);margin-bottom:15px}
+h1{font-size:clamp(30px,5vw,43px);letter-spacing:-1.5px;margin-bottom:14px}
+.hero p{max-width:690px;margin:auto;color:var(--muted);font-size:15px;line-height:1.8}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:30px;margin-bottom:22px;box-shadow:0 5px 20px rgba(25,45,30,.035)}
+.panel-heading{display:flex;align-items:center;gap:13px;margin-bottom:23px}
+.panel-icon{width:40px;height:40px;display:grid;place-items:center;background:var(--soft);color:var(--accent);border-radius:11px;font-size:19px}
+.panel-heading h2{font-size:18px}
+.panel-heading p{font-size:12px;color:var(--muted);margin-top:5px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:11px}
+textarea{width:100%;min-height:145px;resize:vertical;background:#fff;border:1px solid #dce3dc;border-radius:10px;padding:16px;color:var(--text);font-family:inherit;font-size:14px;line-height:1.7;outline:none}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(22,134,107,.09)}
+textarea::placeholder{color:#a0aaa2}
+.char-count{text-align:right;color:#929b93;font-size:11px;margin-top:7px}
+.samples{margin-top:24px}
+.samples-title{font-size:13px;font-weight:700;margin-bottom:12px}
+.sample-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sample{padding:14px 15px;background:#f8faf7;border:1px solid var(--border);border-radius:9px;text-align:left;color:#48544b;font-size:12px;line-height:1.6;font-weight:500;cursor:pointer}
+.sample:hover{border-color:var(--accent);background:var(--soft);color:var(--accent-dark)}
+.actions{display:flex;gap:11px;margin-top:23px}
+button{border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700;transition:.2s}
+.classify{background:var(--accent);color:white;padding:14px 24px;font-size:13px}
+.classify:hover{background:var(--accent-dark)}
+.clear{background:#edf0ec;color:#465148;padding:14px 22px;font-size:13px}
+.clear:hover{background:#e1e7e0}
+button:disabled{opacity:.6;cursor:not-allowed}
+#status{font-size:13px;color:var(--muted);margin-top:16px;min-height:18px}
+#result{display:none}
+.result-banner{padding:21px;background:#eff8f2;border:1px solid #d6ebdc;border-radius:11px;margin-bottom:24px}
+.result-label{font-size:10px;letter-spacing:1.4px;color:var(--accent-dark);font-weight:800;margin-bottom:11px}
+.prediction{font-size:25px;text-transform:capitalize;overflow-wrap:anywhere;margin-bottom:18px;color:#17684f}
+.confidence-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}
+.confidence-row span{color:var(--muted)}
+.bar,.probability-track{height:9px;background:#dfe9e1;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .5s}
+.probability-heading{font-size:15px;margin-bottom:18px}
+.probability-item{margin-bottom:17px}
+.probability-label{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px;text-transform:capitalize}
+.probability-label span{color:#59645b}
+.probability-fill{height:100%;background:#4a9b80;border-radius:20px}
+.performance{margin-top:35px;margin-bottom:25px}
+.performance details{background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 3px 12px rgba(25,45,30,.025)}
+.performance summary{list-style:none;cursor:pointer;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#536057}
+.performance summary::-webkit-details-marker{display:none}
+.performance summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:400}
+.performance details[open] summary::after{content:"−"}
+.performance summary:hover{color:var(--accent-dark)}
+.performance-content{border-top:1px solid var(--border);padding:22px}
+.performance-content h3{font-size:15px;margin:20px 0 12px}
+.performance-content h3:first-child{margin-top:0}
+.performance-content p{font-size:12px;color:var(--muted);line-height:1.8}
+.performance-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px 0}
+.performance-stat{background:#f5f8f4;border:1px solid var(--border);padding:16px;border-radius:9px}
+.performance-stat strong{display:block;font-size:23px;color:var(--accent);margin-bottom:5px}
+.performance-stat span{font-size:11px;color:var(--muted)}
+.performance-categories{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.performance-category{padding:10px;background:#f7f9f6;border-radius:7px;font-size:11px;color:#5d695f;text-transform:capitalize}
+footer{text-align:center;padding:25px 15px;border-top:1px solid var(--border);color:#879188;font-size:11px;line-height:1.8}
+footer strong{color:#465148}
+@media(max-width:650px){
+header{padding:0 5%;height:65px}
+.header-right{font-size:10px}
+main{margin:35px auto;padding:0 15px}
+.panel{padding:20px}
+.sample-list,.performance-categories{grid-template-columns:1fr}
+.actions{flex-direction:column}
+.actions button{width:100%}
+.performance-stats{grid-template-columns:1fr}
+.prediction{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Disaster<span>Intel</span></div>
+<div class="header-right"><span class="dot"></span><span>PLATFORM ACTIVE</span></div>
+</header>
+
+<main>
+<section class="hero">
+<div class="eyebrow">DISASTER & HUMANITARIAN INTELLIGENCE</div>
+<h1>Disaster Intelligence Platform</h1>
+<p>Analyze disaster-related messages and identify critical humanitarian information, emergency requests, infrastructure damage and rescue efforts.</p>
+</section>
+
+<section class="panel">
+<div class="panel-heading">
+<div class="panel-icon">⌕</div>
+<div>
+<h2>Message Classification</h2>
+<p>Enter a message to identify its category</p>
+</div>
+</div>
+
+<label for="tweet">Enter your message</label>
+<textarea id="tweet" maxlength="1000" placeholder="Describe a disaster-related situation, incident or humanitarian need..." oninput="updateCount()"></textarea>
+<div class="char-count"><span id="count">0</span> / 1000 characters</div>
+
+<div class="samples">
+<div class="samples-title">Example messages</div>
+<div class="sample-list">
+<button type="button" class="sample" onclick="useSample('Several people are injured near Clock Tower Center after a powerful earthquake. Emergency medical teams are treating victims at the scene.')">Several people are injured near Clock Tower Center after a powerful earthquake. Emergency medical teams are treating victims at the scene.</button>
+<button type="button" class="sample" onclick="useSample('Volunteers are serving hot meals and drinking water at Rescue Tent 10. More volunteers are needed to help distribute supplies to affected families.')">Volunteers are serving hot meals and drinking water at Rescue Tent 10. More volunteers are needed to help distribute supplies to affected families.</button>
+<button type="button" class="sample" onclick="useSample('Flood water has entered several residential areas. Local authorities are evacuating families to temporary shelters near the community school.')">Flood water has entered several residential areas. Local authorities are evacuating families to temporary shelters near the community school.</button>
+<button type="button" class="sample" onclick="useSample('Urgently needed at the central relief camp: clean drinking water, first aid kits, essential medicines and blankets for displaced families.')">Urgently needed at the central relief camp: clean drinking water, first aid kits, essential medicines and blankets for displaced families.</button>
+<button type="button" class="sample" onclick="useSample('Heavy rainfall has damaged the main bridge connecting the eastern villages. Traffic has been suspended until engineers inspect the structure.')">Heavy rainfall has damaged the main bridge connecting the eastern villages. Traffic has been suspended until engineers inspect the structure.</button>
+<button type="button" class="sample" onclick="useSample('Search and rescue teams are looking for missing residents near the collapsed apartment building. Families have been asked to report missing persons.')">Search and rescue teams are looking for missing residents near the collapsed apartment building. Families have been asked to report missing persons.</button>
+</div>
+</div>
+
+<div class="actions">
+<button class="classify" id="classifyBtn" onclick="classifyTweet()">Classify Message →</button>
+<button class="clear" onclick="clearAll()">Clear</button>
+</div>
+<p id="status"></p>
+</section>
+
+<section class="panel" id="result">
+<div class="panel-heading">
+<div class="panel-icon">✓</div>
+<div>
+<h2>Classification Result</h2>
+<p>Predicted category and model confidence</p>
+</div>
+</div>
+<div class="result-banner">
+<div class="result-label">PREDICTED CATEGORY</div>
+<h2 class="prediction" id="prediction"></h2>
+<div class="confidence-row"><span>Model confidence</span><strong id="confidence"></strong></div>
+<div class="bar"><div class="bar-fill" id="confidenceBar"></div></div>
+</div>
+<h3 class="probability-heading">Class probabilities</h3>
+<div id="probabilities"></div>
+</section>
+
+<section class="performance">
+<details>
+<summary>Model Performance</summary>
+<div class="performance-content">
+<h3>Evaluation Results</h3>
+<div class="performance-stats">
+<div class="performance-stat"><strong>78.48%</strong><span>Test Accuracy</span></div>
+<div class="performance-stat"><strong>76.53%</strong><span>Macro F1-score</span></div>
+<div class="performance-stat"><strong>15,160</strong><span>Test Samples</span></div>
+</div>
+<h3>About the Model</h3>
+<p>DisasterIntel uses a fine-tuned BERT transformer model for multi-class classification of disaster-related and humanitarian messages.</p>
+<h3>Dataset</h3>
+<p>HumAID disaster-related and humanitarian message dataset.</p>
+<h3>Model Architecture</h3>
+<p>BERT (Bidirectional Encoder Representations from Transformers), fine-tuned for 10-class text classification.</p>
+<h3>Technology Stack</h3>
+<p>Python, PyTorch, Hugging Face Transformers, FastAPI and Nginx.</p>
+<h3>Classification Categories</h3>
+<div class="performance-categories">
+<div class="performance-category">Caution and Advice</div>
+<div class="performance-category">Displaced People and Evacuations</div>
+<div class="performance-category">Infrastructure and Utility Damage</div>
+<div class="performance-category">Injured or Dead People</div>
+<div class="performance-category">Missing or Found People</div>
+<div class="performance-category">Not Humanitarian</div>
+<div class="performance-category">Other Relevant Information</div>
+<div class="performance-category">Requests or Urgent Needs</div>
+<div class="performance-category">Rescue, Volunteering or Donation Effort</div>
+<div class="performance-category">Sympathy and Support</div>
+</div>
+</div>
+</details>
+</section>
+</main>
+
+<footer>
+<strong>DisasterIntel</strong><br>
+Disaster and Humanitarian Message Classification Platform
+</footer>
+
+<script>
+function updateCount(){
+document.getElementById("count").textContent=document.getElementById("tweet").value.length;
+}
+
+function useSample(text){
+document.getElementById("tweet").value=text;
+updateCount();
+document.getElementById("status").textContent="";
+document.getElementById("result").style.display="none";
+}
+
+async function classifyTweet(){
+const text=document.getElementById("tweet").value.trim();
+const button=document.getElementById("classifyBtn");
+const status=document.getElementById("status");
+const result=document.getElementById("result");
+
+if(!text){
+status.textContent="Please enter a message first.";
+return;
+}
+
+button.disabled=true;
+button.textContent="Analyzing...";
+status.textContent="Analyzing message...";
+result.style.display="none";
+
+try{
+const response=await fetch("/predict",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({text:text})
+});
+
+const data=await response.json();
+
+if(!response.ok){
+throw new Error(data.detail?.[0]?.msg||"Prediction failed.");
+}
+
+document.getElementById("prediction").textContent=data.predicted_class.replaceAll("_"," ");
+
+const confidence=data.confidence*100;
+document.getElementById("confidence").textContent=confidence.toFixed(2)+"%";
+document.getElementById("confidenceBar").style.width=confidence+"%";
+
+const probabilities=document.getElementById("probabilities");
+probabilities.innerHTML="";
+
+Object.entries(data.probabilities).sort((a,b)=>b[1]-a[1]).forEach(([label,value])=>{
+const percentage=value*100;
+const item=document.createElement("div");
+item.className="probability-item";
+
+const labelRow=document.createElement("div");
+labelRow.className="probability-label";
+
+const name=document.createElement("span");
+name.textContent=label.replaceAll("_"," ");
+
+const score=document.createElement("strong");
+score.textContent=percentage.toFixed(2)+"%";
+
+labelRow.append(name,score);
+
+const track=document.createElement("div");
+track.className="probability-track";
+
+const fill=document.createElement("div");
+fill.className="probability-fill";
+fill.style.width=percentage+"%";
+
+track.appendChild(fill);
+item.append(labelRow,track);
+probabilities.appendChild(item);
+});
+
+result.style.display="block";
+status.textContent="Classification completed successfully.";
+result.scrollIntoView({behavior:"smooth",block:"start"});
+
+}catch(error){
+status.textContent="Error: "+error.message;
+}finally{
+button.disabled=false;
+button.textContent="Classify Message →";
+}
+}
+
+function clearAll(){
+document.getElementById("tweet").value="";
+updateCount();
+document.getElementById("status").textContent="";
+document.getElementById("result").style.display="none";
+}
+</script>
+</body>
+</html>
