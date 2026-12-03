@@ -1,6 +1,7 @@
 # DisasterIntel – BERT-Based Disaster Message Classification
 
-**Live Demo:** https://disasterintel-ai.duckdns.org  
+**Live Application:** https://disasterintel-ai.duckdns.org  
+**API Documentation:** https://disasterintel-ai.duckdns.org/docs  
 **GitHub:** https://github.com/komerlasaisrinivas/DisasterIntel
 
 ## Overview
@@ -17,7 +18,7 @@ Users can submit messages through a web interface and receive a predicted catego
 - Classification across 10 humanitarian categories.
 - Context-aware natural language processing using Transformers.
 - Real-time predictions through FastAPI.
-- Confidence scores and probability distribution.
+- Confidence scores and class probability distribution.
 - Interactive web interface.
 - REST API for programmatic predictions.
 - Cloud deployment using AWS EC2.
@@ -27,7 +28,7 @@ Users can submit messages through a web interface and receive a predicted catego
 
 DisasterIntel uses **BERT (Bidirectional Encoder Representations from Transformers)**, a Transformer-based language model developed for understanding natural language.
 
-Unlike traditional approaches that process text primarily through word frequencies or sequential representations, Transformers use a mechanism called **self-attention** to understand relationships between words across a sequence.
+Transformers use **self-attention** to identify relationships between words across a sequence. BERT uses bidirectional context to generate contextual text representations.
 
 Important concepts used in this project:
 
@@ -179,23 +180,51 @@ These results are measured on the held-out test dataset.
 
 The probability above is illustrative. Actual responses contain probabilities for all 10 categories.
 
-### API Documentation
-
-https://disasterintel-ai.duckdns.org/docs
-
 ## Deployment
 
 DisasterIntel is deployed on an AWS EC2 Ubuntu instance.
 
-The deployment uses:
+### Deployment Architecture
 
-- FastAPI served through Uvicorn.
-- systemd to manage the application process.
-- Nginx as a reverse proxy.
-- Let's Encrypt for HTTPS.
-- DuckDNS for domain configuration.
+```text
+User's Browser
+      |
+      | HTTPS
+      v
+DuckDNS Domain
+      |
+      v
+AWS EC2 Ubuntu Instance
+      |
+      v
+Nginx Reverse Proxy
+      |
+      v
+FastAPI Application (Uvicorn)
+      |
+      v
+BERT Model
+      |
+      v
+Predicted Category and Confidence
+```
 
-**Live Application:** https://disasterintel-ai.duckdns.org
+### Deployment Components
+
+| Component | Purpose |
+|---|---|
+| AWS EC2 | Hosts the application and model |
+| Ubuntu | Server operating system |
+| FastAPI and Uvicorn | Serves the prediction API |
+| systemd | Manages the application service |
+| Nginx | Reverse proxy for incoming web traffic |
+| DuckDNS | Provides the application domain |
+| Let's Encrypt | Provides the SSL/TLS certificate for HTTPS |
+
+Nginx receives web traffic and forwards requests to the FastAPI application. The application is managed as a systemd service. HTTPS is configured using a Let's Encrypt certificate.
+
+**Live Application:** https://disasterintel-ai.duckdns.org  
+**Interactive API Docs:** https://disasterintel-ai.duckdns.org/docs
 
 ## Project Structure
 
@@ -238,7 +267,3 @@ Additional evaluation files and configuration artifacts may also be present.
 **Sai Srinivas Komerla**
 
 GitHub: https://github.com/komerlasaisrinivas
-
----
-
-*DisasterIntel – BERT-powered disaster and humanitarian message classification.*
